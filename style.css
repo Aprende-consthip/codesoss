@@ -1,0 +1,305 @@
+/* Usamos la fuente Inter como predeterminada */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0c121c; /* Color de fondo oscuro de tu imagen */
+}
+
+/* Contenedor principal para el fondo animado */
+.space-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Capa de estrellas general con movimiento ascendente */
+#stars-bg {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(0.5px 0.5px, #ffffffdf, transparent), /* Estrellas muy pequeñas y brillantes */
+        radial-gradient(1px 1px, #ffffffc0, transparent),    /* Estrellas pequeñas */
+        radial-gradient(1.5px 1.5px, #ffffff99, transparent); /* Estrellas medianas y más sutiles */
+    
+    background-size: 
+        60px 60px,   /* Estrellas muy pequeñas */
+        120px 120px,   /* Estrellas pequeñas */
+        240px 240px; /* Estrellas medianas */
+    
+    animation: moveStarsUp 100s linear infinite; /* Animación hacia arriba */
+    background-position: 0 0, 0 0, 0 0; /* Posición inicial */
+}
+
+/* Animación para las estrellas (mueve su posición lentamente hacia arriba) */
+@keyframes moveStarsUp {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to { background-position: 0 2000px, 0 1500px, 0 1000px; } 
+}
+
+/* Estilo para el texto principal con efecto de "glow" más sutil */
+.glow-text {
+    color: #ffffff; /* Aseguramos que el color base sea blanco */
+    text-shadow: 
+        0 0 6px rgba(255, 255, 255, 0.5), /* Brillo blanco más suave */
+        0 0 12px rgba(180, 220, 255, 0.3), /* Brillo azul claro más difuso */
+        0 0 20px rgba(180, 220, 255, 0.15); /* Brillo azul muy difuso */
+}
+.subtitle-text {
+    color: #d0d7e2; /* Un gris azulado muy suave para el subtítulo */
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.05); /* Un brillo aún más sutil */
+}
+
+/* Estilo para el nuevo botón "espacial" con BRILLO BLANCO */
+.space-button {
+    background-image: linear-gradient(145deg, #1e3a8a 20%, #0c121c 80%); /* Gradiente azul oscuro a negro espacial */
+    border-radius: 9999px; /* Bordes muy redondeados (pill shape) */
+    padding: 1rem 2.5rem; /* Padding ajustado */
+    font-size: 1.125rem; /* Texto del botón un poco más grande */
+    font-weight: 700; /* Negrita */
+    color: #ffffff; /* Texto blanco */
+    border: 2px solid #ffffff; /* Borde BLANCO brillante */
+    box-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.4), /* Resplandor BLANCO */
+        0 0 30px rgba(255, 255, 255, 0.2),
+        inset 0 0 10px rgba(255, 255, 255, 0.3); /* Resplandor interior BLANCO */
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    animation: pulse-border-white 3s infinite ease-in-out; /* Animación de pulso BLANCO */
+}
+
+/* Animación de pulso para el borde y el resplandor BLANCO */
+@keyframes pulse-border-white {
+    0% {
+        box-shadow: 
+            0 0 15px rgba(255, 255, 255, 0.4),
+            0 0 30px rgba(255, 255, 255, 0.2),
+            inset 0 0 10px rgba(255, 255, 255, 0.3);
+        border-color: #ffffff;
+    }
+    50% {
+        box-shadow: 
+            0 0 25px rgba(255, 255, 255, 0.7), /* Resplandor más intenso */
+            0 0 45px rgba(255, 255, 255, 0.4),
+            inset 0 0 15px rgba(255, 255, 255, 0.5);
+        border-color: #f9fafb; /* Borde más brillante (casi blanco) */
+    }
+    100% {
+        box-shadow: 
+            0 0 15px rgba(255, 255, 255, 0.4),
+            0 0 30px rgba(255, 255, 255, 0.2),
+            inset 0 0 10px rgba(255, 255, 255, 0.3);
+        border-color: #ffffff;
+    }
+}
+
+.space-button:hover {
+    transform: scale(1.05); /* Ligeramente más grande al pasar el ratón */
+    filter: brightness(1.2); /* Ligeramente más brillante */
+    animation-play-state: paused; /* Pausa la animación de pulso para un efecto hover estable */
+}
+
+.space-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: scale(1);
+    filter: none;
+    animation: none; /* Desactiva animación al estar deshabilitado */
+}
+
+/* Estilos para el NUEVO selector de idioma desplegable */
+.lang-selector {
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    z-index: 50;
+}
+
+#lang-selector-button {
+    background-color: rgba(31, 41, 55, 0.7); /* Fondo gris oscuro semi-transparente */
+    border: 1px solid rgba(107, 114, 128, 0.5);
+    color: #f3f4f6;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+#lang-selector-button:hover {
+    background-color: rgba(55, 65, 81, 0.9);
+    border-color: rgba(156, 163, 175, 0.7);
+}
+
+#lang-selector-menu {
+    position: absolute;
+    right: 0;
+    margin-top: 0.5rem;
+    width: 12rem; /* Ancho del menú */
+    background-color: rgba(17, 24, 39, 0.95); /* Fondo muy oscuro, casi opaco */
+    border: 1px solid rgba(107, 114, 128, 0.5);
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.lang-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #d1d5db; /* Color de texto gris claro */
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.lang-item:hover {
+    background-color: rgba(55, 65, 81, 0.7);
+    color: #ffffff;
+}
+
+.lang-item.active-lang {
+    color: #ffffff; /* Color blanco para el idioma activo */
+    font-weight: 600;
+    background-color: rgba(79, 70, 229, 0.5); /* Fondo morado sutil */
+}
+
+/* Ajuste para el tamaño de las banderas */
+.flag-icon {
+    font-size: 1.25em; /* Hace la bandera un poco más grande */
+    flex-shrink: 0;
+}
+
+/* Estilo para CADA dígito del código */
+.code-digit-box {
+    background-color: #1f2937; /* gray-800 */
+    border: 2px solid #4b5563; /* gray-600 */
+    border-radius: 0.375rem; /* rounded-md */
+    width: 15%; /* Ancho flexible */
+    aspect-ratio: 1 / 1; /* Mantiene el input cuadrado */
+    max-width: 3.25rem; /* Ancho máximo en pantallas grandes */
+    min-width: 32px; /* Ancho mínimo en pantallas muy pequeñas */
+    text-align: center;
+    font-size: clamp(1rem, 5vw, 1.5rem); /* Tamaño de fuente adaptable */
+    font-weight: 700; /* font-bold */
+    color: #ffffff;
+    padding: 0;
+    /* Centrar texto verticalmente (más robusto que line-height) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.code-digit-box.flex-shrink {
+    flex-shrink: 1;
+}
+
+.code-digit-box[readonly] { /* Estilo para la vista de "Felicidades" */
+     background-color: #374151; /* gray-700 */
+}
+
+.modal-input-digit:focus { /* Estilo para el modal de compartir */
+    outline: none;
+    border-color: #60a5fa; /* blue-400 */
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+/* --- NUEVOS ESTILOS PARA "FELICIDADES" --- */
+.logo-circle-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto 1.5rem auto; /* centrado y con margen inferior */
+}
+
+.logo-circle-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Fondo de estrellas estático (similar a #stars-bg) */
+    background-color: #0c121c;
+    background-image: 
+        radial-gradient(0.5px 0.5px, #ffffffdf, transparent),
+        radial-gradient(1px 1px, #ffffffc0, transparent);
+    background-size: 30px 30px, 60px 60px;
+}
+
+.logo-circle-svg {
+    position: relative;
+    z-index: 2;
+    /* El SVG ya tiene width/height de 80, lo centramos */
+    width: 80px; 
+    height: 80px;
+    margin: 0.5rem auto 0 auto; /* Centrado dentro del círculo */
+}
+
+.provider-text {
+    color: #d0d7e2; /* Mismo color que subtítulo */
+    font-size: 1rem; /* text-base */
+    font-style: italic;
+    margin-bottom: 1.5rem; /* Separación de las casillas */
+}
+.provider-text span {
+    font-weight: 700; /* Negrita */
+    font-style: normal;
+    color: #ffffff;
+}
+
+/* --- NUEVOS ESTILOS PARA EL MODAL --- */
+/* Estilo para los inputs del modal (para el nombre) */
+.modal-input {
+    background-color: #374151; /* gray-700 */
+    border: 1px solid #4b5563; /* gray-600 */
+    color: #ffffff;
+    border-radius: 0.375rem; /* rounded-md */
+    padding: 0.75rem; /* p-3 */
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.modal-input:focus {
+    outline: none;
+    border-color: #60a5fa; /* blue-400 */
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+/* Estilo para el botón de envío del modal */
+.modal-submit-button {
+    background-color: #2563eb; /* blue-600 */
+    color: #ffffff;
+    font-weight: 600; /* font-semibold */
+    padding: 0.625rem 1.25rem; /* py-2.5 px-5 */
+    border-radius: 0.375rem; /* rounded-md */
+    transition: background-color 0.2s;
+    border: none;
+}
+.modal-submit-button:hover {
+    background-color: #1d4ed8; /* blue-700 */
+}
+.modal-submit-button:disabled {
+    background-color: #4b5563; /* gray-600 */
+    cursor: not-allowed;
+}
+
+/* Estilo para el botón de cerrar del modal */
+.modal-close-button {
+    background-color: #4b5563; /* gray-600 */
+    color: #ffffff;
+    padding: 0.625rem 1rem; /* py-2.5 px-4 */
+    border-radius: 0.375rem; /* rounded-md */
+    transition: background-color 0.2s;
+    border: none;
+}
+.modal-close-button:hover {
+    background-color: #6b7280; /* gray-500 */
+}
